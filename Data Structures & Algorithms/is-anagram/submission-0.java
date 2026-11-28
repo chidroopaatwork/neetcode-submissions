@@ -1,0 +1,21 @@
+class Solution {
+    public boolean isAnagram(String s, String t) {
+        if (s.length() != t.length()) {
+            return false;
+        }
+
+        Map<Character,Integer> charFrequency = new HashMap<>();
+        for (int i = 0 ; i < s.length() ; i++) {
+            charFrequency.put(s.charAt(i), charFrequency.getOrDefault(s.charAt(i),0)+1);
+            charFrequency.put(t.charAt(i), charFrequency.getOrDefault(t.charAt(i),0)-1);
+        }
+
+        for (int i : charFrequency.values()) {
+            if (i != 0) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+}
